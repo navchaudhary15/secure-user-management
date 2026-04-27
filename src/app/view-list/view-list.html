@@ -1,0 +1,116 @@
+<div class="row dashboard-upper-view ms-2 align-items-center">
+    <div class="col-md-2">
+        <button type="button" class="btn-def" routerLink="/dashboard">Back to Dashboard</button>
+    </div>
+    <div class="col-md-10">
+        <app-header pageTitle="View List"></app-header>
+    </div>
+</div>
+
+<div class="row mt-3 d-flex justify-content-end">
+    <div class="col-md-3">
+        <input type="search" [(ngModel)]="searchText" class="form-control" placeholder="Type for Search...">
+    </div>
+    <div class="col-md-1">
+        <button type="btn" class="btn-def search-btn" (click)="getUserDataRecords()">Search</button>
+    </div>
+</div>
+
+<div class="t-header ms-2 mt-3">
+    <table class="table table-striped table-hover">
+        <div *ngIf="loading" class="loading-user-list">
+            <div class="spinner-border text-secondary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+        <thead class="text-align-center">
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Edit</th>
+        </thead>
+        <tbody class="text-align-center">
+            <tr *ngFor="let user of users">
+                <td>{{user.id}}</td>
+                <td>{{user.name}}</td>
+                <td>{{user.email}}</td>
+                <td [ngClass]="user.role === 'Admin' ? 'admin-role' : 'user-role'">
+                    {{user.role}}
+                </td>
+                <td>
+                    <i class="fa-regular fa-pen-to-square icon cursor" data-bs-toggle="modal"
+                        data-bs-target="#editModal" (click)="editUser(user)"></i>
+                    <i class="fa-solid fa-trash icon cursor" data-bs-toggle="modal" data-bs-target="#deleteModal"
+                        (click)="openDeleteModal(user.id)"> </i>
+                </td>
+            </tr>
+            <tr *ngIf="users.length === 0">
+                <td colspan="5">No users found</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="col-md-12 d-flex justify-content-end mt-3 mb-2">
+        <button class="btn btn-primary m-2" (click)="previousPage()" [disabled]="page === 1">
+            Previous
+        </button>
+        <span class="mt-2">Page {{page}} of {{totalPages}}</span>
+        <button class="btn btn-primary m-2" (click)="nextPage()" [disabled]="page === totalPages">
+            Next
+        </button>
+    </div>
+</div>
+
+<div class="modal fade" id="editModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit User</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body input-fields">
+                <input [(ngModel)]="selectedUser.id" type="text" class="i-edit" placeholder="ID"><br>
+
+                <input [(ngModel)]="selectedUser.name" type="text" class="i-edit" placeholder="Name"><br>
+
+                <input [(ngModel)]="selectedUser.email" type="email" class="i-edit" placeholder="Email"><br>
+
+                <input [(ngModel)]="selectedUser.role" type="text" class="i-edit" placeholder="Role"><br>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <button class="btn btn-primary" data-bs-dismiss="modal" (click)="updateViewList()">
+                    Submit
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Delete User</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete this user?
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                    Cancel
+                </button>
+                <button class="btn btn-danger" data-bs-dismiss="modal" (click)="deleteViewListData()">
+                    Delete
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

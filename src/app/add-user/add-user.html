@@ -1,0 +1,48 @@
+<div class="dashboard-header">
+    <div class="row dashboard-upper-view ms-2 align-items-center">
+        <div class="col-md-2">
+            <button type="button" class="btn-def" routerLink="/dashboard">Back to Dashboard</button>
+        </div>
+        <div class="col-md-10">
+            <app-header pageTitle="Add User"></app-header>
+        </div>
+    </div>
+
+    <div class="ads mt-4">
+        <div class="add-user-container">
+            <div class="user-in-center">
+                <div class="inner-user-container mt">
+                    <div class="input-fields mt-1">
+                        <form>
+                            <div *ngIf="loading" class="loading-user-list">
+                                <div class="spinner-border text-secondary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                            </div>
+                            <label>Name</label> <br>
+                            <input [(ngModel)]="name" type="text" name="name" placeholder="Enter your name"
+                                class="mb-3">
+                            <div *ngIf="submitted && !name" class="required-style">Name required</div>
+                            <br>
+                            <label>Email</label> <br>
+                            <input [(ngModel)]="email" type="email" name="email" placeholder="Enter your email"
+                                autocomplete="new-password" class="mb-3">
+                            <br>
+                            <div *ngIf="submitted && !email" class="required-style">Email required</div>
+                            <!-- <br> -->
+                            <label>Role</label> <br>
+                            <select [(ngModel)]="role" class="form-control" name="role">
+                                <option value="" disabled selected>Select Role</option>
+                                <option value="Admin">Admin</option>
+                                <option value="User">User</option>
+                            </select>
+                            <button type="button" class="btn-def mt-3" style="width: 18vw;" (click)="addUserData()">Add
+                                User</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

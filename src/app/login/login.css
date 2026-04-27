@@ -1,0 +1,67 @@
+.container {
+    width: 80%;
+    height: 80vh;
+    margin: auto;
+    background-color: #b0d2e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* margin-top: 10vh; */
+    border-radius: 20px;
+    box-shadow: 2px 2px 2px 2px #dedede8a;
+}
+
+.mt-3{
+    margin-top: 3.5rem !important;
+}
+
+.inner-container {
+    width: 430px;
+    height: 380px;
+    background-color: aliceblue;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 30px 20px;
+}
+
+.log-text {
+    color: #8b8b8b;
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-top: 19px;
+
+}
+
+.input-fields {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.btn-def {
+    background-color: #00a9f5;
+    border-radius: 22px;
+    width: 18vw;
+    padding: 7px;
+    color: white;
+    border-color: transparent;
+}
+
+input {
+    height: 6vh;
+    width: 18vw;
+    border-radius: 10px;
+    text-align: center;
+    border-color: skyblue;
+}
+
+.d-content {
+    display: contents;
+}
